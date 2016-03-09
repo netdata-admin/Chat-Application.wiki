@@ -1,3 +1,32 @@
+**Nasıl Iot ApiKeyi Oluştururum ?**
+===============================
+
+Projenin Dışarıdan Erişime Açılması
+-----------------------------------
+
+Netdata üzerindeki projenize dışarıdan erişebilmeniz için öncelikle projenizin dışarıdan erişime açık olması gerekmektedir.
+Projenizi "Dışarıdan Erişime Aç" sekmesine tıklayarak erişime açabilirsiniz.
+
+![Projenin Dışarıdan Erişime Açılması](http://www.netdata.com/UserFilesCenter1/d34afffc-1ecf-4e28-b4e4-4ce746776e3a/ProjectsCenter1/bcdacb2b-4121-4aa5-a4d4-990899480e83/FileCenter/Open_Access.jpg)
+
+Bölümün Dışarıdan Erişime Açılması
+-----------------------------------
+Projenizi erişime açtıktan sonra dışarıdan erişmek istediğiniz bölümleri bölümler sekmesinde ki mağaza ikonuna tıklayarak dışarıdan erişime açabilirsiniz.
+
+![Bölümün Dışarıdan Erişime Açılması](http://www.netdata.com/UserFilesCenter1/d34afffc-1ecf-4e28-b4e4-4ce746776e3a/ProjectsCenter1/bcdacb2b-4121-4aa5-a4d4-990899480e83/FileCenter/Publish_Part.jpg)
+
+IoT Oluşturulması ve Apikey'in Alınması
+-----------------------------------
+Netdata üzerinde bir IoT Apikey'i oluşturmak için projenizdeki IoT sekmesini açmalısınız.
+![Iot Sekmesinin Açılması](http://www.netdata.com/UserFilesCenter1/d34afffc-1ecf-4e28-b4e4-4ce746776e3a/ProjectsCenter1/bcdacb2b-4121-4aa5-a4d4-990899480e83/FileCenter/Go_to_Iot.jpg)
+
+Daha sonra "Yeni Iot Objesi Oluştur" butonuna tıklayarak obje ismini girdikten ve dışarıdan göndermek istediğiniz başlıkları seçtikten sonra kaydet butonuna tıklayarak IoT objenizi oluşturabilirsiniz. Iot objesini oluşturduktan sonra IoT objeleri listesinden objenizi düzenleyebilir ve kullanmak için gerekli **Apikey** i görebilirsiniz.
+
+![enter image description here](http://www.netdata.com/UserFilesCenter1/d34afffc-1ecf-4e28-b4e4-4ce746776e3a/ProjectsCenter1/bcdacb2b-4121-4aa5-a4d4-990899480e83/FileCenter/Create_Iot.jpg)
+
+Netdata IoT SocketIO Kullanımı
+==============================
+
 PROJEYE SOCKETIO’NUN EKLENMESİ
 ------------------------------
 
