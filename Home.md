@@ -10,10 +10,10 @@ BAĞLANTININ KURULMASI
 ---------------------
 
 Bağlantının kurulması için öncelikle global olarak socket isminde (veya istenilen bir isimde ) bir nesne oluşturulmalıdır. Nesnenin global olarak oluşturulmasının sebebi bu nesne ile hem veri alacağız hem de veri göndereceğiz ve veri gönderme işlemi farklı fonksiyonlar tarafından da yapılabileceği için socket nesnesi global tanımlanmalıdır.
-Daha sonra connecttoStarttonet fonksiyonuna benzer bir fonksiyon hazırlanmalıdır. Bu fonksiyonda socket = io.connect("http://netdata.com:8888"); komutuyla Starttonet sunucusuna bağlantı başlatılır. Daha sonra socket.on() ile başlayan tüm fonsiyonlar başlangıçta oluşturulan connectoStarttonet fonksiyonu içerisinde yazılmalıdır.
+Daha sonra connecttoNetdataSocketIO fonksiyonuna benzer bir fonksiyon hazırlanmalıdır. Bu fonksiyonda socket = io.connect("http://netdata.com:8888"); komutuyla Netdata sunucusuna bağlantı başlatılır. Daha sonra socket.on() ile başlayan tüm fonsiyonlar başlangıçta oluşturulan connecttoNetdataSocketIO fonksiyonu içerisinde yazılmalıdır.
 var socket = null;
 
-    function connectoStarttonet(apiKey,socketName) {
+    function connecttoNetdataSocketIO(apiKey,socketName) {
         if (socket == null) {
             socket = io.connect("http://netdata.com:8888");
            //socket.on() fonksiyonları bu kısıma yazılmalı
@@ -29,7 +29,7 @@ var socket = null;
 BAĞLANTININ AYARLARININ YAPILMASI
 ---------------------------------
 
-İlk bağlantının sağlanması aşağıdaki şekilde gerçekleşmelidir. Aşağıdaki fonksiyon socket ile Starttonet arasındaki bağlantı kurulduğunda çalışır. İlk bağlantı kurulduğunda socketin starttonet e hangi apiKey ile bağlandığını söylemesi zorunludur. Ancak sockete isim verip vermemek kullanıcının seçimine bırakılmıştır. Eğer kullanıcı socket ismini kendi verirse daha sonra bu isimleri kullanarak istediği sockete özel mesaj gönderebilir. Eğer kullanıcı socket isim vermez ise uygulama tarafından otomatik olarak bir isim verilir.
+İlk bağlantının sağlanması aşağıdaki şekilde gerçekleşmelidir. Aşağıdaki fonksiyon socket ile Netdata arasındaki bağlantı kurulduğunda çalışır. İlk bağlantı kurulduğunda socketin Netdata'ya hangi apiKey ile bağlandığını söylemesi zorunludur. Ancak sockete isim verip vermemek kullanıcının seçimine bırakılmıştır. Eğer kullanıcı socket ismini kendi verirse daha sonra bu isimleri kullanarak istediği sockete özel mesaj gönderebilir. Eğer kullanıcı socket isim vermez ise uygulama tarafından otomatik olarak bir isim verilir.
 
 socket.on("connect", function () {
         socket.emit("firstConnection", apiKey,socketName);
@@ -47,7 +47,7 @@ TÜM KULLANICILARA VERİ GÖNDERİLMESİ
     socket.emit("sendDataFromClient",data,apiKey,"All");
 
                 
-Komutu kullanılarak apiKeye bağlı tüm socketlere veri gönderilebilir. Bu komutla gönderilen veriler Starttonet üzerindeki uygulamaya kaydedildiği için belirli bir formatta gönderilmelidir. Bu format içerisinde kolon isimlerinin ve verilerin bulunduğu JSON formatında olmalıdır. Bu formata örnek olarak proje içerisinde: ”UserName, Message, MessageTo” kolonları bulunan bir proje için gönderilen verinin {"dc_UserName":"Deneme","dc_Message":"deneme","dc_MessageTo":"All"} formatında olması gerekir.
+Komutu kullanılarak apiKeye bağlı tüm socketlere veri gönderilebilir. Bu komutla gönderilen veriler Netdata üzerindeki uygulamaya kaydedildiği için belirli bir formatta gönderilmelidir. Bu format içerisinde kolon isimlerinin ve verilerin bulunduğu JSON formatında olmalıdır. Bu formata örnek olarak proje içerisinde: ”UserName, Message, MessageTo” kolonları bulunan bir proje için gönderilen verinin {"dc_UserName":"Deneme","dc_Message":"deneme","dc_MessageTo":"All"} formatında olması gerekir.
 
 SADECE BİR KULLANICIYA VERİ GÖNDERİLMESİ
 ----------------------------------------
@@ -55,7 +55,7 @@ SADECE BİR KULLANICIYA VERİ GÖNDERİLMESİ
        socket.emit("sendDataFromClient",data,apiKey,socketName);
 
                 
-Komutu kullanılarak herhangi bir apiKeydeki bir sockete ismini kullanarak veri gönderilebilir. Yine bu komutla gönderilen verilerde Starttonet üzerindeki uygulamaya kaydedildiği için tüm dinleyicilere gönderilen veri ile aynı formatta olması gereklidir.
+Komutu kullanılarak herhangi bir apiKeydeki bir sockete ismini kullanarak veri gönderilebilir. Yine bu komutla gönderilen verilerde Netdata üzerindeki uygulamaya kaydedildiği için tüm dinleyicilere gönderilen veri ile aynı formatta olması gereklidir.
 
 Dikkat: İsimleri büyük küçük harf duyarlıdır.
 
@@ -129,7 +129,6 @@ Api keye yeni bir socket bağlandığında sunucu aynı api keye bağlı diğer 
     });
 
                 
-
 
 
 
